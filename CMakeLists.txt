@@ -11,11 +11,23 @@ endif()
 
 project ("TerrainVisualizationEngine")
 
+set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
+# TODO: Add tests and install targets if needed.
+find_package(OpenGL REQUIRED)
+find_package(glfw3 REQUIRED)  
+
 # Add source to this project's executable.
-add_executable (TerrainVisualizationEngine "src/TerrainVisualizationEngine.cpp" "include/TerrainVisualizationEngine.h")
+add_executable (TerrainVisualizationEngine
+	"src/main.cpp" 
+	"external/src/glad.c"
+ "include/shader.h")
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET TerrainVisualizationEngine PROPERTY CXX_STANDARD 20)
 endif()
 
-# TODO: Add tests and install targets if needed.
+target_include_directories(TerrainVisualizationEngine PRIVATE 
+"${CMAKE_CURRENT_SOURCE_DIR}/external/include"
+"${CMAKE_CURRENT_SOURCE_DIR}/include")
+ 
+target_link_libraries(TerrainVisualizationEngine PRIVATE ${GLFW3_LIBRARY} OpenGL::GL)

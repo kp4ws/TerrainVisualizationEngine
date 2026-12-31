@@ -7,8 +7,11 @@ x86/
 Debug/
 Release/
 
-# Visual Studio
+# Visual Studio & VS Code
 .vs/
+.vscode/
+.cache/
+compile_commands.json
 *.user
 *.suo
 *.vcxproj.user
@@ -26,6 +29,14 @@ vcpkg_installed/
 *.exp
 *.lib
 *.dll
+*.a
+*.so
+
+# Keep pre-built third-party libraries
+!external/lib/*.lib
+!external/lib/*.dll
+!external/lib/*.a
+!external/lib/*.so
 
 # Large data files
 data/
